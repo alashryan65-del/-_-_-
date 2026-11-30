@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. تطبيق jQuery: لوحة إدارة المنتجات والعروض</title>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --secondary: #10b981;
+      --danger: #ef4444;
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      padding: 30px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .back-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--primary-hover);
+    }
+
+    .header-title {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .header-title h1 {
+      color: var(--primary);
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .header-title p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .section {
+      background: var(--card-bg);
+      padding: 24px;
+      margin-bottom: 22px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      border-right: 5px solid var(--primary);
+    }
+
+    .section h3 {
+      color: var(--text-main);
+      font-size: 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-tech {
+      background: #e0e7ff;
+      color: var(--primary);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: monospace;
+      direction: ltr;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button {
+      padding: 9px 16px;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    button.secondary {
+      background: var(--secondary);
+    }
+
+    button.secondary:hover {
+      background: #059669;
+    }
+
+    button.danger {
+      background: var(--danger);
+    }
+
+    button.danger:hover {
+      background: #dc2626;
+    }
+
+    .promo-banner {
+      padding: 15px;
+      background: #f1f5f9;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    /* التنسيق الذي يتم تبديله عبر toggleClass */
+    .vip-offer {
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%) !important;
+      color: #854d0e !important;
+      border: 2px solid #eab308 !important;
+      box-shadow: 0 6px 15px rgba(234, 179, 8, 0.25);
+      transform: scale(1.01);
+    }
+
+    .coupon-box {
+      margin-top: 15px;
+      padding: 18px;
+      background: #ecfdf5;
+      border: 2px dashed var(--secondary);
+      border-radius: 12px;
+      text-align: center;
+      font-weight: bold;
+      color: #065f46;
+      font-size: 17px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      padding: 10px 14px;
+      font-size: 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      width: 280px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .card-preview {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 15px;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    li {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin: 8px 0;
+      padding: 10px 15px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    li span {
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <a href="index.html" class="back-link">← العودة إلى المحاضرة النظرية</a>
+    </div>
+
+    <div class="header-title">
+      <h1>لوحة إدارة المتجر والعروض (jQuery)</h1>
+      <p>تطبيق عملي يوظف المحددات، التأثيرات، الأحداث، وبناء العناصر ديناميكياً</p>
+    </div>
+
+    <!-- 1. التلاعب بالمحتوى والتنسيق (text, html, toggleClass, css) -->
+    <div class="section">
+      <h3>1. تخصيص إعلان المتجر <span class="badge-tech">.text() .html() .toggleClass() .css()</span></h3>
+      <div id="promoBanner" class="promo-banner">مرحباً بك في متجرنا الإلكتروني! تصفح أحدث المنتجات.</div>
+
+      <div class="btn-group">
+        <button id="btnTextOffer">تحديث نص الإعلان (.text)</button>
+        <button id="btnHtmlOffer">إبراز الخصم بوسوم (.html)</button>
+        <button id="btnVipStyle" class="secondary">تفعيل بطاقة VIP (.toggleClass)</button>
+        <button id="btnUrgentCss" class="danger">تنبيه عاجل (.css)</button>
+      </div>
+    </div>
+
+    <!-- 2. التأثيرات البصرية (hide, show, fadeToggle, slideToggle) -->
+    <div class="section">
+      <h3>2. التحكم في بطاقة كوبون الخصم <span class="badge-tech">.hide() .show() .fadeToggle() .slideToggle()</span></h3>
+      <div class="btn-group">
+        <button id="btnHideCoupon">إخفاء الكوبون (.hide)</button>
+        <button id="btnShowCoupon">إظهار الكوبون (.show)</button>
+        <button id="btnFadeCoupon" class="secondary">تلاشي الكوبون (.fadeToggle)</button>
+        <button id="btnSlideCoupon" class="secondary">طي/فتح الكوبون (.slideToggle)</button>
+      </div>
+
+      <div id="couponBox" class="coupon-box">🎁 كود الخصم الذهبي: SAVE50 — استخدمه عند الدفع!</div>
+    </div>
+
+    <!-- 3. الأحداث التفاعلية (keyup, focus, blur, val) -->
+    <div class="section">
+      <h3>3. طباعة اسم العميل على بطاقة الإهداء <span class="badge-tech">.keyup() .focus() .blur() .val()</span></h3>
+      <input type="text" id="giftNameInput" placeholder="اكتب اسم المُهدى إليه هنا..." />
+      <div class="card-preview">
+        معاينة البطاقة: <strong>إهداء خاص إلى / <span id="giftCardPreview">---</span></strong>
+      </div>
+    </div>
+
+    <!-- 4. إضافة وحذف العناصر ديناميكياً (append, on, fadeOut, remove) -->
+    <div class="section">
+      <h3>4. قائمة المشتريات السريعة <span class="badge-tech">.append() .on() .fadeOut() .remove()</span></h3>
+      <div class="input-row">
+        <input type="text" id="productInput" placeholder="أدخل اسم المنتج (مثلاً: سماعة لاسلكية)..." />
+        <button id="btnAddProduct">إضافة للسلة (.append)</button>
+      </div>
+
+      <ul id="cartList">
+        <li><span>حقيبة لابتوب احترافية</span> <button class="danger remove-item">إزالة</button></li>
+        <li><span>لوحة مفاتيح ميكانيكية</span> <button class="danger remove-item">إزالة</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- استدعاء مكتبة jQuery المحلية v3.7.1 -->
+  <script src="jquery-3.7.1.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+
+      // --- 1. تغيير النصوص والتنسيقات ---
+      $("#btnTextOffer").click(function () {
+        $("#promoBanner").text("تخفيضات نهاية الموسم بدأت الآن على جميع الأقسام!");
+      });
+
+      $("#btnHtmlOffer").click(function () {
+        $("#promoBanner").html("خصم حصري يصل إلى <u>50%</u> مع <strong>توصيل مجاني</strong> لجميع الطلبات!");
+      });
+
+      $("#btnVipStyle").click(function () {
+        $("#promoBanner").toggleClass("vip-offer");
+      });
+
+      $("#btnUrgentCss").click(function () {
+        $("#promoBanner").css({
+          "color": "#dc2626",
+          "font-size": "18px",
+          "font-weight": "bold"
+        });
+      });
+
+      // --- 2. التأثيرات البصرية والحركة ---
+      $("#btnHideCoupon").click(function () {
+        $("#couponBox").hide(400);
+      });
+
+      $("#btnShowCoupon").click(function () {
+        $("#couponBox").show(400);
+      });
+
+      $("#btnFadeCoupon").click(function () {
+        $("#couponBox").fadeToggle(500);
+      });
+
+      $("#btnSlideCoupon").click(function () {
+        $("#couponBox").slideToggle(500);
+      });
+
+      // --- 3. الأحداث التفاعلية لحقول الإدخال ---
+      $("#giftNameInput").on("keyup", function () {
+        let customerName = $(this).val();
+        if (customerName !== "") {
+          $("#giftCardPreview").text(customerName);
+        } else {
+          $("#giftCardPreview").text("---");
+        }
+      });
+
+      $("#giftNameInput").focus(function () {
+        $(this).css("background-color", "#fefce8");
+      });
+
+      $("#giftNameInput").blur(function () {
+        $(this).css("background-color", "#ffffff");
+      });
+
+      // --- 4. الإضافة والحذف الديناميكي وتفويض الأحداث ---
+      $("#btnAddProduct").click(function () {
+        let product = $("#productInput").val().trim();
+        if (product === "") return;
+
+        $("#cartList").append(
+          "<li><span>" + product + "</span> <button class='danger remove-item'>إزالة</button></li>"
+        );
+        $("#productInput").val("");
+      });
+
+      // السماح بالإضافة عند الضغط على Enter أيضاً
+      $("#productInput").keypress(function (e) {
+        if (e.which === 13) {
+          $("#btnAddProduct").click();
+        }
+      });
+
+      $("#cartList").on("click", ".remove-item", function () {
+        $(this).parent().fadeOut(300, function () {
+          $(this).remove();
+        });
+      });
+
+    });
+  </script>
+</body>
+
+</html>
