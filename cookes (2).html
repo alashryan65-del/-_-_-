@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. شرح Cookies - تصريح الدخول المؤقت</title>
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --danger: #e11d48;
+      --warning: #d97706;
+      --bg-default: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 100%);
+      --bg-vip: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg-default);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text-main);
+      transition: background 0.4s ease;
+    }
+
+    .app-card {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 560px;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      transition: transform 0.2s;
+    }
+
+    .back-link:hover {
+      transform: translateX(4px);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 22px;
+      color: var(--primary);
+    }
+
+    .timer-badge {
+      background: #ede9fe;
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    input, select {
+      flex: 1;
+      min-width: 180px;
+      padding: 11px 14px;
+      font-size: 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    button.secondary {
+      background: #0d9488;
+    }
+
+    button.secondary:hover {
+      background: #0f766e;
+    }
+
+    button.danger {
+      background: var(--danger);
+    }
+
+    button.danger:hover {
+      background: #be123c;
+    }
+
+    button.warning {
+      background: var(--warning);
+    }
+
+    button.warning:hover {
+      background: #b45309;
+    }
+
+    .ticket-status {
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .ticket-status.active-vip {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    h4 {
+      font-size: 14px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app-card">
+    <a href="index.html" class="back-link">← العودة إلى المحاضرة النظرية</a>
+
+    <div class="header">
+      <h2>تصريح الدخول المؤقت (Cookies)</h2>
+      <span class="timer-badge">الصلاحية: 30 ثانية</span>
+    </div>
+    <p class="subtitle">أصدر بطاقة دخول مؤقتة؛ سيحتفظ المتصفح بالكوكي لمدة <strong>30 ثانية</strong> فقط ثم يحذفه تلقائياً.</p>
+
+    <div class="form-row">
+      <input type="text" id="visitorName" placeholder="اسم الزائر (مثلاً: عمر)" />
+      <select id="accessLevel">
+        <option value="standard">تصريح عادي (Standard)</option>
+        <option value="vip">تصريح كبار الشخصيات (VIP)</option>
+      </select>
+    </div>
+
+    <div class="btn-grid">
+      <button onclick="issuePass()">إصدار التصريح (30 ثانية)</button>
+      <button class="secondary" onclick="inspectCookies()">فحص الكوكيز الحالية</button>
+      <button class="danger" onclick="revokePass()">إلغاء التصريح فوراً</button>
+      <button class="warning" onclick="simulateTrackingRisk()">محاكاة التتبع الأمني</button>
+    </div>
+
+    <div id="statusBanner" class="ticket-status">لا يوجد تصريح دخول نشط حالياً</div>
+
+    <h4>محتوى <code>document.cookie</code> الخام في المتصفح:</h4>
+    <pre id="cookieConsole">لا توجد كوكيز محفوظة</pre>
+  </div>
+
+  <script>
+    // 1. دالة إنشاء كوكي مع مدة صلاحية بالثواني (max-age)
+    function setCookie(name, value, maxAgeSeconds) {
+      document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; max-age=${maxAgeSeconds}; path=/`;
+    }
+
+    // 2. دالة قراءة كوكي محدد بالاسم وفك ترميزه
+    function getCookie(name) {
+      if (!document.cookie) return null;
+      const cookies = document.cookie.split("; ");
+      for (let item of cookies) {
+        const [key, val] = item.split("=");
+        if (decodeURIComponent(key) === name) {
+          return decodeURIComponent(val);
+        }
+      }
+      return null;
+    }
+
+    // 3. إصدار التصريح وتخزينه لمدة 30 ثانية
+    function issuePass() {
+      const name = document.getElementById("visitorName").value.trim() || "زائر";
+      const level = document.getElementById("accessLevel").value;
+
+      setCookie("visitor_name", name, 30);
+      setCookie("access_level", level, 30);
+
+      updatePassUI();
+      inspectCookies();
+    }
+
+    // 4. حذف الكوكيز فوراً بتعيين max-age=0
+    function revokePass() {
+      setCookie("visitor_name", "", 0);
+      setCookie("access_level", "", 0);
+      setCookie("security_audit_info", "", 0);
+
+      updatePassUI();
+      inspectCookies();
+    }
+
+    // 5. تحديث واجهة الصفحة بناءً على الكوكيز المخزنة
+    function updatePassUI() {
+      const name = getCookie("visitor_name");
+      const level = getCookie("access_level");
+      const banner = document.getElementById("statusBanner");
+
+      if (name && level === "vip") {
+        document.body.style.background = "var(--bg-vip)";
+        banner.className = "ticket-status active-vip";
+        banner.textContent = `⭐ أهلاً ${name}! لديك تصريح VIP نشط (ينتهي خلال 30 ثانية)`;
+      } else if (name) {
+        document.body.style.background = "var(--bg-default)";
+        banner.className = "ticket-status";
+        banner.textContent = `✅ أهلاً ${name}! لديك تصريح دخول عادي نشط`;
+      } else {
+        document.body.style.background = "var(--bg-default)";
+        banner.className = "ticket-status";
+        banner.textContent = "لا يوجد تصريح دخول نشط حالياً";
+      }
+    }
+
+    // 6. عرض محتوى document.cookie الفعلي
+    function inspectCookies() {
+      const consoleBox = document.getElementById("cookieConsole");
+      updatePassUI(); // تحديث الحالة للتأكد مما إذا انتهت الـ 30 ثانية
+
+      if (document.cookie !== "") {
+        consoleBox.textContent = document.cookie;
+      } else {
+        consoleBox.textContent = "لا توجد كوكيز (إما لم تُنشأ بعد أو انتهت مدة الـ 30 ثانية)";
+      }
+    }
+
+    // 7. محاكاة مخاطر الكوكيز وجمع بصمة المتصفح
+    function simulateTrackingRisk() {
+      const timeNow = new Date().toLocaleTimeString();
+      const resolution = `${screen.width}x${screen.height}`;
+      const lang = navigator.language;
+      const url = window.location.href;
+
+      const auditData = `Time=${timeNow} | Screen=${resolution} | Lang=${lang}`;
+      setCookie("security_audit_info", auditData, 30);
+
+      const consoleBox = document.getElementById("cookieConsole");
+      consoleBox.textContent =
+        document.cookie + "\n\n" +
+        "⚠️ تنبيه أمني (محاكاة التتبع):\n" +
+        `• الوقت: ${timeNow}\n` +
+        `• أبعاد الشاشة: ${resolution}\n` +
+        `• لغة المتصفح: ${lang}\n` +
+        `• الرابط: ${url}\n` +
+        "• الخلاصة: المواقع غير الموثوقة قد تستخدم الكوكيز لتتبع نشاطك أو سرقة جلستك إذا لم تُفعّل خصائص الحماية مثل HttpOnly و Secure.";
+    }
+
+    // التشغيل الأولي عند فتح الصفحة
+    updatePassUI();
+    inspectCookies();
+  </script>
+
+</body>
+</html>
